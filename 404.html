@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>404 - Page Not Found | WPAnchorBay Docs</title>
+        <!-- Using system fonts for a clean, professional documentation feel -->
+        <style>
+            :root {
+                --brand-navy: #012040;
+                --brand-teal: #39cccc;
+                --brand-teal-hover: #2ebdbd;
+                --text-muted: #4a5568;
+                --bg-color: #ffffff;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                    Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue",
+                    sans-serif;
+                background-color: var(--bg-color);
+                color: var(--brand-navy);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                min-height: 100vh;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .header-logo {
+                margin-bottom: 40px;
+            }
+
+            .header-logo img {
+                height: 45px;
+                width: auto;
+            }
+
+            .error-image {
+                max-width: 100%;
+                width: 350px;
+                height: auto;
+                margin-bottom: 30px;
+            }
+
+            h1 {
+                font-size: 32px;
+                font-weight: 700;
+                margin-bottom: 12px;
+            }
+
+            p {
+                font-size: 16px;
+                color: var(--text-muted);
+                max-width: 450px;
+                line-height: 1.6;
+                margin-bottom: 32px;
+            }
+
+            .action-buttons {
+                display: flex;
+                gap: 16px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 12px 24px;
+                font-size: 15px;
+                font-weight: 600;
+                text-decoration: none;
+                border-radius: 6px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                border: 2px solid transparent;
+                min-width: 160px;
+            }
+
+            /* Go Back Button - Outline Style */
+            .btn-outline {
+                background-color: transparent;
+                color: var(--brand-navy);
+                border-color: var(--brand-navy);
+            }
+
+            .btn-outline:hover {
+                background-color: var(--brand-navy);
+                color: #ffffff;
+            }
+
+            /* Browse Docs Button - Solid Brand Style */
+            .btn-primary {
+                background-color: var(--brand-teal);
+                color: var(
+                    --brand-navy
+                ); /* Dark text on teal for optimal contrast */
+            }
+
+            .btn-primary:hover {
+                background-color: var(--brand-teal-hover);
+            }
+
+            @media (max-width: 480px) {
+                .action-buttons {
+                    flex-direction: column;
+                    width: 100%;
+                    max-width: 300px;
+                }
+                .btn {
+                    width: 100%;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Logo linking back to the docs subdomain root -->
+        <a href="https://wpanchorbay.com/" class="header-logo">
+            <img
+                src="https://wpanchorbay.com/wp-content/uploads/2026/02/logo_wpanchorbay.svg"
+                alt="WPAnchorBay Logo"
+            />
+        </a>
+
+        <!-- Custom 404 Artwork -->
+        <img
+            src="https://wpanchorbay.com/wp-content/uploads/2026/03/ship-on-sand-1.png"
+            alt="404 - Not Found"
+            class="error-image"
+        />
+
+        <h1>Page Not Found</h1>
+        <p>
+            The documentation/page you are looking for does not exist, has been
+            moved, or is temporarily unavailable.
+        </p>
+
+        <div class="action-buttons">
+            <button onclick="handleGoBack()" class="btn btn-outline">
+                Go Back
+            </button>
+            <a href="https://wpanchorbay.com/docs/" class="btn btn-primary"
+                >Browse Documentations</a
+            >
+        </div>
+
+        <!-- JavaScript to handle safe history navigation -->
+        <script>
+            function handleGoBack() {
+                // Check if there is a previous page in the session history
+                if (window.history.length > 1 && document.referrer !== "") {
+                    window.history.back();
+                } else {
+                    // Fallback: If opened in a new tab directly to a 404, send them to the docs root
+                    window.location.href = "https://docs.wpanchorbay.com/";
+                }
+            }
+        </script>
+    </body>
+</html>
